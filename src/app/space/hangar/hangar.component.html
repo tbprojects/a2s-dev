@@ -1,6 +1,6 @@
   <div class="hangar-section">
     <h1>Hangar</h1>
-    @for (spaceShip of spaceShips; track spaceShip) {
+    @for (spaceShip of spaceShips | async;  track spaceShip) {
       <app-space-ship [spaceShip]="spaceShip">
         @if (spaceShip.pilot) {
           <button (click)="dismissPilot(spaceShip)">Opuść</button>
@@ -12,5 +12,5 @@
   </div>
   <div class="hangar-section">
     <app-pilot-room (selected)="setSelectedPilot($event)"></app-pilot-room>
-    <app-engineers-room (shipProduced)="spaceShips.push($event)"></app-engineers-room>
+    <app-engineers-room></app-engineers-room>
   </div>

@@ -1,9 +1,10 @@
-import { Component, EventEmitter, Output, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { SpaceShipType } from '../space-ship-type.enum';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { OrderFormValue } from '../order-form-value';
-import { SpaceShip } from '../space-ship';
 import { SpaceShipService } from '../space-ship.service';
+import { map } from 'rxjs/operators';
+import { AsyncPipe } from '@angular/common';
 
 interface SpaceShipTypeOption {
   label: string;
@@ -12,14 +13,12 @@ interface SpaceShipTypeOption {
 
 @Component({
   selector: 'app-engineers-room',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, AsyncPipe],
   templateUrl: './engineers-room.component.html',
   styleUrls: ['./engineers-room.component.css']
 })
 export class EngineersRoomComponent {
   private spaceShipService = inject(SpaceShipService)
-
-  @Output() shipProduced = new EventEmitter<SpaceShip>();
 
   spaceShipTypeOptions: SpaceShipTypeOption[] = [
     {label: 'Myśliwiec', value: SpaceShipType.Fighter},
@@ -39,12 +38,13 @@ export class EngineersRoomComponent {
 
   isProducing = false;
 
+  shipsCount = this.spaceShipService.hangarShipsCount;
+
   orderSpaceShips(): void {
     const formValue: OrderFormValue = this.form.getRawValue();
     this.isProducing = true;
     this.spaceShipService.produceShips(formValue)
       .subscribe({
-        next: (ship) => this.shipProduced.emit(ship),
         complete: () => this.isProducing = false
       });
   }
