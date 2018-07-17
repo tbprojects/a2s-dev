@@ -1,6 +1,7 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, inject, OnInit, Output } from '@angular/core';
 import { Pilot } from '../pilot';
 import { PilotComponent } from '../pilot/pilot.component';
+import { PilotService } from '../pilot.service';
 
 @Component({
   selector: 'app-pilot-room',
@@ -9,13 +10,16 @@ import { PilotComponent } from '../pilot/pilot.component';
   styleUrls: ['./pilot-room.component.css']
 })
 export class PilotRoomComponent implements OnInit {
+  private pilotService = inject(PilotService);
   @Output() selected = new EventEmitter<Pilot | null>();
   pilots: Pilot[] = [];
   selectedPilot: Pilot | null = null;
 
   ngOnInit() {
-    this.pilots.push(new Pilot('Sharon Valerii', '/assets/valerii.png'));
-    this.pilots.push(new Pilot('Karl Agathon'));
+    this.pilotService.getPilots().subscribe({
+      next: (pilots) => this.pilots = pilots,
+      error: () => alert('Nie udało się pobrać pilotów')
+    });
   }
 
   select(pilot: Pilot | null): void {
