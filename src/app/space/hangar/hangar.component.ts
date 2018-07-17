@@ -1,6 +1,6 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { SpaceShipComponent } from '../space-ship/space-ship.component';
-import { BomberShip, FighterShip, SpaceShip } from '../space-ship';
+import { SpaceShip } from '../space-ship';
 import { Pilot } from '../pilot';
 import { PilotRoomComponent } from '../pilot-room/pilot-room.component';
 import { EngineersRoomComponent } from '../engineers-room/engineers-room.component';
@@ -11,15 +11,10 @@ import { EngineersRoomComponent } from '../engineers-room/engineers-room.compone
   templateUrl: './hangar.component.html',
   styleUrl: './hangar.component.css',
 })
-export class HangarComponent implements OnInit {
+export class HangarComponent {
   @ViewChild(PilotRoomComponent) pilotRoom!: PilotRoomComponent;
   spaceShips: SpaceShip[] = [];
   selectedPilot: Pilot | null = null;
-
-  ngOnInit() {
-    this.spaceShips.push(new FighterShip(new Pilot('Lee Adama', '/assets/adama.png')));
-    this.spaceShips.push(new BomberShip());
-  }
 
   assignPilot(spaceShip: SpaceShip): void {
     if (!this.selectedPilot) { return; }
