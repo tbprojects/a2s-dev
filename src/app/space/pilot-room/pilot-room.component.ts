@@ -2,10 +2,11 @@ import { Component, EventEmitter, inject, OnInit, Output } from '@angular/core';
 import { Pilot } from '../pilot';
 import { PilotComponent } from '../pilot/pilot.component';
 import { PilotService } from '../pilot.service';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-pilot-room',
-  imports: [PilotComponent],
+  imports: [PilotComponent, RouterLink],
   templateUrl: './pilot-room.component.html',
   styleUrls: ['./pilot-room.component.css']
 })

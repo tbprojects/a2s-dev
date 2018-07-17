@@ -1,0 +1,28 @@
+import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { map } from 'rxjs/operators';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-pilot-form',
+  imports: [ReactiveFormsModule, RouterLink],
+  templateUrl: './pilot-form.component.html',
+  styleUrls: ['./pilot-form.component.css']
+})
+export class PilotFormComponent implements OnInit {
+  private route = inject(ActivatedRoute);
+
+  form = new FormGroup({
+    id: new FormControl(undefined, {nonNullable: true}),
+    firstName: new FormControl('', {nonNullable: true}),
+    lastName: new FormControl('', {nonNullable: true}),
+    imageUrl: new FormControl('', {nonNullable: true})
+  });
+
+  ngOnInit() {
+    this.route.data
+      .pipe(map((data) => data['pilot']))
+      .subscribe((pilot) => this.form.patchValue(pilot));
+  }
+
+}
