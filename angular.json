@@ -50,6 +50,8 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
+            "port": 9010,
+            "open": true,
             "browserTarget": "a2s-dev:build"
           },
           "configurations": {
