@@ -2,6 +2,9 @@
 
 <div class="images">
   <img [src]="spaceShip.imageUrl"/>
+  @if (spaceShip.pilot) {
+    <img class="pilot" [src]="spaceShip.pilot.imageUrl"/>
+  }
 </div>
 
 <div class="health" [title]="'Health ' + spaceShip.health + '%'">
