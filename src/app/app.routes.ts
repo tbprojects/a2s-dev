@@ -30,6 +30,10 @@ export const routes: Routes = [
     loadComponent: () => import('./photo-browser/photo-browser/photo-browser.component').then(m => m.PhotoBrowserComponent),
   },
   {
+    path: 'planet-detector',
+    loadComponent: () => import('./planet-detector/detector/detector.component').then(m => m.DetectorComponent)
+  },
+  {
     path: '',
     redirectTo: 'space',
     pathMatch: 'full'
