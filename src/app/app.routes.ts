@@ -26,6 +26,10 @@ export const routes: Routes = [
     loadComponent: () => import('./intel-browser/intel-browser.component').then(m => m.IntelBrowserComponent)
   },
   {
+    path: 'photo-browser',
+    loadComponent: () => import('./photo-browser/photo-browser/photo-browser.component').then(m => m.PhotoBrowserComponent),
+  },
+  {
     path: '',
     redirectTo: 'space',
     pathMatch: 'full'
