@@ -34,6 +34,10 @@ export const routes: Routes = [
     loadComponent: () => import('./planet-detector/detector/detector.component').then(m => m.DetectorComponent)
   },
   {
+    path: 'radio',
+    loadComponent: () => import('./radio-decoder/decoder/decoder.component').then(m => m.DecoderComponent)
+  },
+  {
     path: '',
     redirectTo: 'space',
     pathMatch: 'full'

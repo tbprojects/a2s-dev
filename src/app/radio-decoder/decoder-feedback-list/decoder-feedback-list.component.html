@@ -1,0 +1,8 @@
+@for (decoderResult of decoderResults | async; track decoderResult; let index = $index; let count = $count) {
+  <app-decoder-feedback-item
+    [result]="decoderResult"
+  [index]="count - index"></app-decoder-feedback-item>
+}
+@if ((decoderResultsCount | async) === 0) {
+  <p>Wprowadź kod dekodujący.</p>
+}
